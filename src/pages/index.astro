@@ -3,6 +3,7 @@ import Layout from '@/layouts/Layout.astro';
 import Card from '@/components/Card.astro';
 import Boton from '@/components/Boton.astro';
 import { getCollection } from 'astro:content';
+import { gsap } from 'gsap';
 
 const proyectos = await getCollection('proyectos');
 const destacados = proyectos.filter((p: any) => p.data.destacado);
@@ -17,46 +18,44 @@ const enlaces = [
 ---
 
 <Layout title="Mi Sitio Web - Con Navegación Completa">
-	<header class="fixed inset-x-0 top-0 z-40 flex items-center justify-between bg-aurora-50/80 px-6 py-4 backdrop-blur-md">
-		<a href="#inicio" class="text-xl font-bold">Aurora</a>
-		<nav class="hidden gap-8 md:flex">
-			{enlaces.map((e) => <a href={`#${e.id}`} data-enlace={e.id} class="opacity-50 transition-opacity data-[activo=true]:opacity-100">{e.texto}</a>)}
-		</nav>
-		<button data-menu-boton type="button" aria-expanded="false" aria-label="Abrir Menú" class="md-hidden">☰</button>
+	<article data-tilt data-metrica class="rounded-2xl border border-aurora-900/15 p-8 will-change-transform invisible">
+		<span data-contador data-valor="1250">0</span>
+	</article>
+	<article data-tilt data-metrica class="rounded-2xl border border-aurora-900/15 p-8 will-change-transform invisible">
+		<span data-contador data-valor="1250">0</span>
+	</article>
+	<article data-tilt data-metrica class="rounded-2xl border border-aurora-900/15 p-8 will-change-transform invisible">
+		<span data-contador data-valor="1250">0</span>
+	</article>
+	<article data-tilt data-metrica class="rounded-2xl border border-aurora-900/15 p-8 will-change-transform invisible">
+		<span data-contador data-valor="1250">0</span>
+	</article>
+
+	
+	<!-- EJERCICCIO MÓDULO 5 -->
+	<!-- <header class="flex flex-col justify-center items-center h-screen ">
+		<h1 id="titulo" class="text-6xl font-black m-15">Este es el título 1 de la actividad</h1>
+		<h2 id="subtitulo" class="text-2xl font-medium mb-15">Este es el subtítulo</h2>
+		<div>
+			<button id="boton" class="bg-amber-700 py-2 px-7 rounded-xl mx-15 text-white">Botón 1</button>
+			<button id="boton" class="bg-amber-700 py-2 px-7 rounded-xl mx-15 text-white">Botón 2</button>		
+		</div>
 	</header>
 	<main id="contenido">
-
-	<div data-menu data-lenis-prevent class="invisible fixed inset-0 z-30 flex flex-col items-center justify-center gap-8 bg-aurora-900 text-3xl text-white">
-		{enlaces.map((e) => <a href={`#${e.id}`} data-enlace={e.id}>{e.texto}</a>)}
-	</div>
-
-		{enlaces.map((e) => (
-			<section id={e.id} data-seccion class="flex min-h-svh items-center justify-center text-6xl font-bold even:bg-aurora-50"><h2>{e.texto}</h2></section>
-		))}
-
-		<button data-arriba type="button" aria-label="Volver Arriba "class="fixed bottom-6 right-6 z-40 size-12 rounded-full bg-aurora-900 text-white">↑</button>
-
-		<script>
-			import { iniciarNav } from '@/scripts/navigation';
-			iniciarNav();
-		</script>
-	</main>
+		<section>
+		</section>
+	</main> -->
 </Layout>
 
 <script>
-	import { lenis } from '@/scripts/smooth-scroll';
-	import { iniciarNav } from '@/scripts/navigation';
+	const ctx = gsap.context(() => {
+		
+		const tl = gsap.timeline ({ defaults: { duration:0.8, ease: 'power3.out' } });
 
-	let limpiarNav: (() => void) | null = null;
+		tl.from('.titulo', { y: 40, autoAlpha: 0 })
+			.from('.subtitulo', { y: 40, autoAlpha: 0 }, '-=0.4')
+			.from('.boton', { scale: 0.8, autoAlpha: 0, stagger: 0.2 }, '<0.2')
+			.add('final', '+0.3');
+	});
 	
-	document.addEventListener('astro:page-load', () => {
-		limpiarNav = iniciarNav();
-	});
-	document.addEventListener('astro:before-swap', () => {
-		limpiarNav?.();
-		limpiarNav = null;
-	});
-	document.addEventListener('astro:after-swap', () => {
-		lenis.scrollTo(0, { immediate: true });
-	});
 </script>

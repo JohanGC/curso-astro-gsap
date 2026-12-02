@@ -1,6 +1,6 @@
 ---
 import '@/styles/global.css';
-//import { ClientRouter } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props { title: string; description?: string; imagen?: string }
 const { title, description = 'Estudio creativo digital', imagen = '/og.jpg' } = Astro.props;
@@ -18,7 +18,7 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
         <meta property='og:title' content={title} />
         <meta property='og:image' content={new URL(imagen, Astro.site)} />
         <meta name='twitter:card' content='summary_large_image' />
-        <!-- <ClientRouter /> -->
+        <ClientRouter />
     </head>
     <body>
         <slot />
