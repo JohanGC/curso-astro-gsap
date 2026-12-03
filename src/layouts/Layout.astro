@@ -2,6 +2,9 @@
 import '@/styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 
+// Si no definiste site en astro.config.mjs, usa la URL actual como base (evita el error Invalid URL)
+// const base = Astro.site ?? Astro.url;
+
 interface Props { title: string; description?: string; }
 const { title, description = 'Estudio creativo digital' } = Astro.props;
 
@@ -15,6 +18,7 @@ const { title, description = 'Estudio creativo digital' } = Astro.props;
         <title>{title}</title>
         <meta name='description' content={description} />
         <noscript><style>.invisible { visibility: visible !important;  }</style></noscript>
+        <!-- Si JavaScript no se eajecuta, muestra lo que invisible oculta -->
         <ClientRouter />
     </head>
     <body class="bg-aurora-50 font-display text-aurora-900 antialiased">
@@ -30,5 +34,6 @@ const { title, description = 'Estudio creativo digital' } = Astro.props;
                 lenis.scrollTo(0, { immediate: true });
             });
         </script>
+
     </body>
 </html>
