@@ -4,6 +4,7 @@
     --color-aurora-50: #f4f1ea;
     --color-aurora-500: #e8553d;
     --color-aurora-900: #14110f;
+    --font-display: 'Inter', sans-serif;
 }
 
 /* Reserva el espacio de la barra de scroll (evita saltos al bloquear) */
@@ -14,7 +15,3 @@ html.lenis, html.lenis body { height: auto }
 .lenus.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
-
-body {
-    margin: 0;
-}

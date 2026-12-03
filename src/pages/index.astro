@@ -1,61 +1,16 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import Card from '@/components/Card.astro';
-import Boton from '@/components/Boton.astro';
-import { getCollection } from 'astro:content';
-import { gsap } from 'gsap';
 
-const proyectos = await getCollection('proyectos');
-const destacados = proyectos.filter((p: any) => p.data.destacado);
-
-const enlaces = [
-	{ id: 's1', texto: 'Seccion1'},
-	{ id: 's2', texto: 'Seccion2'},
-	{ id: 's3', texto: 'Seccion3'},
-	{ id: 's4', texto: 'Seccion4'},
-	{ id: 's5', texto: 'Seccion5'},
-]
 ---
 
-<Layout title="Mi Sitio Web - Con Navegación Completa">
-	<article data-tilt data-metrica class="rounded-2xl border border-aurora-900/15 p-8 will-change-transform invisible">
-		<span data-contador data-valor="1250">0</span>
-	</article>
-	<article data-tilt data-metrica class="rounded-2xl border border-aurora-900/15 p-8 will-change-transform invisible">
-		<span data-contador data-valor="1250">0</span>
-	</article>
-	<article data-tilt data-metrica class="rounded-2xl border border-aurora-900/15 p-8 will-change-transform invisible">
-		<span data-contador data-valor="1250">0</span>
-	</article>
-	<article data-tilt data-metrica class="rounded-2xl border border-aurora-900/15 p-8 will-change-transform invisible">
-		<span data-contador data-valor="1250">0</span>
-	</article>
+<Layout title="Inicio">
+	<main class="flex min-h-svh items-center justify-center">
+		<h1 class="text-5xl font-bold text-aurora-900">Proyecto listo</h1>
+	</main>
 
-	
-	<!-- EJERCICCIO MÓDULO 5 -->
-	<!-- <header class="flex flex-col justify-center items-center h-screen ">
-		<h1 id="titulo" class="text-6xl font-black m-15">Este es el título 1 de la actividad</h1>
-		<h2 id="subtitulo" class="text-2xl font-medium mb-15">Este es el subtítulo</h2>
-		<div>
-			<button id="boton" class="bg-amber-700 py-2 px-7 rounded-xl mx-15 text-white">Botón 1</button>
-			<button id="boton" class="bg-amber-700 py-2 px-7 rounded-xl mx-15 text-white">Botón 2</button>		
-		</div>
-	</header>
-	<main id="contenido">
-		<section>
-		</section>
-	</main> -->
 </Layout>
 
 <script>
-	const ctx = gsap.context(() => {
-		
-		const tl = gsap.timeline ({ defaults: { duration:0.8, ease: 'power3.out' } });
-
-		tl.from('.titulo', { y: 40, autoAlpha: 0 })
-			.from('.subtitulo', { y: 40, autoAlpha: 0 }, '-=0.4')
-			.from('.boton', { scale: 0.8, autoAlpha: 0, stagger: 0.2 }, '<0.2')
-			.add('final', '+0.3');
-	});
+	
 	
 </script>
