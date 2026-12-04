@@ -10,11 +10,11 @@ const proyectos = (await getCollection('proyectos')).sort(
 <!-- MÓDULO 4 - Este bloque de código pertenece al módulo #4 -->
 <Layout title="Inicio">
     <nav class="menu">
-        <a href="#s1">Uno</a>
-        <a href="#s2">Dos</a>
-        <a href="#s3">Tres</a>
-        <a href="#s4">Cuatro</a>
-        <a href="#s5">Cinco</a>
+        <a id="ms1" href="#s1">Uno</a>
+        <a id="ms2" href="#s2">Dos</a>
+        <a id="ms3" href="#s3">Tres</a>
+        <a id="ms4" href="#s4">Cuatro</a>
+        <a id="ms5" href="#s5">Cinco</a>
     </nav>
     <section id="s1" class="bloque">Sección 1</section>
     <section id="s2" class="bloque">Sección 2</section>
@@ -29,6 +29,23 @@ const proyectos = (await getCollection('proyectos')).sort(
         document.getElementById('arriba')?.addEventListener('click', () => {
             lenis.scrollTo(0, { duration: 1.5 });
         });
+
+        // Cómo podría optimizar este código para que no sea tan repetitivo y no tener que escribir 5 veces lo mismo?
+        document.getElementById('ms1')?.addEventListener('click', () => {
+            lenis.scrollTo('#s1', { duration: 1.5 });
+        })
+        document.getElementById('ms2')?.addEventListener('click', () => {
+            lenis.scrollTo('#s2', { duration: 1.5 });
+        })
+        document.getElementById('ms3')?.addEventListener('click', () => {
+            lenis.scrollTo('#s3', { duration: 1.5 });
+        })
+        document.getElementById('ms4')?.addEventListener('click', () => {
+            lenis.scrollTo('#s4', { duration: 1.5 });
+        })
+        document.getElementById('ms5')?.addEventListener('click', () => {
+            lenis.scrollTo('#s5', { duration: 1.5 });
+        })
     </script>
     
 </Layout>
