@@ -1,30 +1,62 @@
 ---
 import { getCollection} from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
-import Card from '@/components/Card.astro';
 
-const proyectos = (await getCollection('proyectos')).sort(
-    (a: any, b: any) => b.data.fecha.valueOf() - a.data.fecha.valueOf(),
-);
+const enlaces = [
+    { id: 'inicio', texto: 'Inicio' },
+    { id: 'servicios', texto: 'Servicios' },
+    { id: 'proyectos', texto: 'Proyectos' },
+    { id: 'contacto', texto: 'Contacto' },
+];
 ---
 <!-- MÓDULO 4 - Este bloque de código pertenece al módulo #4 -->
-<Layout title="Inicio">
-    <nav class="menu">
-        <a id="ms1" href="#s1">Uno</a>
-        <a id="ms2" href="#s2">Dos</a>
-        <a id="ms3" href="#s3">Tres</a>
-        <a id="ms4" href="#s4">Cuatro</a>
-        <a id="ms5" href="#s5">Cinco</a>
-    </nav>
-    <section id="s1" class="bloque">Sección 1</section>
-    <section id="s2" class="bloque">Sección 2</section>
-    <section id="s3" class="bloque">Sección 3</section>
-    <section id="s4" class="bloque">Sección 4</section>
-    <section id="s5" class="bloque">Sección 5</section>
+<Layout title="Navegación Complea">
+    <header class="fixed inset-x-0 top-0 z-40 flex items-center justify-between bg-aurora-50/80 px-6 py-4 backdrop-blur-md">
+        <a href="#inicio" class="text-xl font-bold">Aurora</a>
 
-    <button id="arriba" type="button" aria-label="Volver arriba">↑</button>
+        <nav class="hidden gap-8 md:flex">
+            {enlaces.map((e) => (
+                <a href={`#${e.id}`} data-enlace={e.id} class="opacity-50 transition-opacity data-[activo=true]:opacity-100">{e.texto}</a>
+            ))}
+        </nav>
 
-    <script>
+        <button data-menu-boton type="button" aria-expand="false" aria-label="Abrir menú" class="md:hidden">☰</button>
+    </header>
+
+    <div data-menu data-lenis-prevent class="invisible fixed inset-0 z-30 flex flex-col items-center justify-center gap-8 bg-aurora-900 text-3xl text-white">
+        {enlaces.map((e) => (
+            <a href={`#${e.id}`} data-enlace={e.id} class="opacity-50 transition-opacity data-[activo=true]:opacity-100">{e.texto}</a>
+        ))}
+    </div>
+
+    <main id="contenido">
+        {enlaces.map((e) => (
+            <section id={e.id} data-seccion class="flex min-h-svh items-center justify-center text-6xl font-bold even:bg-aurora-50">
+                <h2>{e.texto}</h2>
+            </section>
+        ))}
+    </main>
+
+    <button data-arriba type="button" aria-label="Volver arriba" class="fixed bottom-6 right-6 z-40 size-12 rounded-full bg-aurora-900 text-white">↑</button>
+
+    <!-- SOLUCIÓN A LA ACTIVIDAD ANTERIOR, MÓDULO 3. GUARDO EL CÓDIGO COMO REFERENCIA -->
+    <!-- <script>
+        // Funcionamiento del patrón scroll spy
+        import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+        document.querySelectorAll<HTMLElement>('[data-seccion]').forEach((seccion) => {
+            const id = seccion.id;
+            ScrollTrigger.create({
+                trigger: seccion,
+                start: 'top center',
+                end: 'bottom center',
+                onToggle: (self) => {
+                    const enlace = document.querySelector(`[data-enlace="${id}"]`);
+                    enlace?.classList.toggle('activo', self.isActive);
+                },
+            });
+        });
+
         import { lenis } from '@/scripts/smooth-scroll';
         document.getElementById('arriba')?.addEventListener('click', () => {
             lenis.scrollTo(0, { duration: 1.5 });
@@ -46,10 +78,12 @@ const proyectos = (await getCollection('proyectos')).sort(
         document.getElementById('ms5')?.addEventListener('click', () => {
             lenis.scrollTo('#s5', { duration: 1.5 });
         })
-    </script>
+    </script> -->
     
 </Layout>
 
+<!-- SOLUCIÓN A LA ACTIVIDAD ANTERIOR, MÓDULO 3. GUARDO EL CÓDIGO COMO REFERENCIA -->
+<!-- 
 <style is:global>
     .menu {
         position: fixed;
@@ -74,7 +108,7 @@ const proyectos = (await getCollection('proyectos')).sort(
         height: 3rem;
         border-radius: 50%;
     }
-</style>
+</style> -->
 
 
 <!-- MÓDULO 3 - Este bloque de código pertenece al módulo #3 -->

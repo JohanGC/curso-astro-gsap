@@ -1,5 +1,6 @@
 import '@/scripts/smooth-scroll';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { iniciarNav } from '@/scripts/navigation';
 
 type Limpieza = () => void;
 type Inicio = () => void | Limpieza | Promise<void | Limpieza>;
@@ -7,7 +8,9 @@ type Inicio = () => void | Limpieza | Promise<void | Limpieza>;
 /* Registra aquí la función de inicio de cada ejercicio (una por línea) */
 const inicios: Inicio[] = [
     /* Se agregan más adelante a partir el punto 4.7.10 */
+    iniciarNav,
 ];
+
 
 let limpiezas: Limpieza[] = [];
 let version = 0;
@@ -23,6 +26,7 @@ export async function iniciarPagina() {
             const limpiar = await inicio();
             if (typeof limpiar !== 'function') continue;
             if (miVersion !== version) limpiar(); // La página cambió mientras cargaba
+            else limpiezas.push(limpiar);
         } catch (error) {
             console.error(`[pagina] Error en ${inicio.name || 'inicio'}`, error);
         }
