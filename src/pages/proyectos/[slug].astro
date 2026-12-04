@@ -1,0 +1,29 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+
+// Para solucionar el error del archivo siguiendo las instrucciones del formato se agrego"interface Props"
+interface Props {
+    proyecto: CollectionEntry<'proyectos'>;
+}
+
+export async function getStaticPaths() {
+    const proyectos = await getCollection('proyectos');
+    return proyectos.map((proyecto) => ({
+        params: { slug: proyecto.id },
+        props: { proyecto },
+    }));
+}
+
+const { proyecto } = Astro.props;
+const { Content } = await render(proyecto);
+---
+<Layout title={proyecto.data.titulo}>
+    <article class="mx-auto max-w-3xl px-6 py-24">
+        <a href="/proyectos" class="text-sm text-aurora-500">← Volver a proyectos</a>
+        <h1 class="mt-6 text-5xl font-bold">{proyecto.data.titulo}</h1>
+        <div class="mt-8 space-y-4 text-lg">
+            <Content />
+        </div>
+    </article>
+</Layout>

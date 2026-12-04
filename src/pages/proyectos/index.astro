@@ -1,0 +1,18 @@
+---
+import { getCollection} from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Card from '@/components/Card.astro';
+
+const proyectos = (await getCollection('proyectos')).sort(
+    (a: any, b: any) => b.data.fecha.valueOf() - a.data.fecha.valueOf(),
+);
+---
+<Layout title="Proyectos">
+	<main class="mx-auto grid max-w-5xl gap-6 px-6 py-24 md:grid-cols-3">
+		{proyectos.map((p: any) => (
+            <a href={`/proyectos/${p.id}`} class="block">
+                <Card titulo={p.data.titulo} texto={p.data.fecha.toLocaleDateString('es-CO')}></Card>
+            </a>
+        ))}
+	</main>
+</Layout>
