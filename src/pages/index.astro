@@ -1,6 +1,8 @@
 ---
 import { getCollection} from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
+import gsap from 'gsap';
+import Metricas from '@/components/Metricas.astro';
 
 const enlaces = [
     { id: 'inicio', texto: 'Inicio' },
@@ -23,6 +25,20 @@ const enlaces = [
         <button data-menu-boton type="button" aria-expand="false" aria-label="Abrir menú" class="md:hidden">☰</button>
     </header>
 
+    <section data-hero class="hero flex flex-col min-h-svh items-center justify-center" data-hero>
+        <h1 data-hero-title class="text-6xl m-12 font-black">Diseño que se mueve suave</h1>
+        <p data-hero-sub>Experiencia web con Astro, Lenis y GSAP</p>
+        <div class="botones flex">
+            <a data-hero-btn href="#proyectos" class="bg-emerald-300 h-16 w-45  justify-center flex items-center font-bold border-0 rounded-4xl m-8">Ver Proyectos</a>
+            <a data-hero-btn href="#proyectos" class="bg-emerald-300 h-16 w-45  justify-center flex items-center font-bold border-0 rounded-4xl m-8">Contacto</a>
+        </div>
+    </section>
+
+    <section data-hero class="hero flex flex-col min-h-svh items-center justify-center" data-hero>
+        <Metricas />        
+    </section>
+
+<!-- 
     <div data-menu data-lenis-prevent class="invisible fixed inset-0 z-30 flex flex-col items-center justify-center gap-8 bg-aurora-900 text-3xl text-white">
         {enlaces.map((e) => (
             <a href={`#${e.id}`} data-enlace={e.id} class="opacity-50 transition-opacity data-[activo=true]:opacity-100">{e.texto}</a>
@@ -35,9 +51,23 @@ const enlaces = [
                 <h2>{e.texto}</h2>
             </section>
         ))}
-    </main>
+    </main> -->
 
     <button data-arriba type="button" aria-label="Volver arriba" class="fixed bottom-6 right-6 z-40 size-12 rounded-full bg-aurora-900 text-white">↑</button>
+
+    <!-- SOLUCIÓN A LA ACTIVIDAD ANTERIOR, MÓDULO 5. GUARDO EL CÓDIGO COMO REFERENCIA -->
+     <!-- SOLUCIÓN PAG 129 pero no funciona -->
+    <script>
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({
+                defaults: { duration: 0.9, ease: 'power3.out' },
+            });
+
+            tl.from('[data-hero-title]', { y: 80, autoAlpha: 0 })
+              .from('[data-hero-sub]', { y: 40, autoAlpha: 0 }, '-=0.4')
+              .from('[data-hero-btn]', { y: 30, autoAlpha: 0, stagger: 0.15 }, '-=0.4');
+        }, document.querySelector('[data-hero]')!);
+    </script>
 
     <!-- SOLUCIÓN A LA ACTIVIDAD ANTERIOR, MÓDULO 3. GUARDO EL CÓDIGO COMO REFERENCIA -->
     <!-- <script>
@@ -81,6 +111,7 @@ const enlaces = [
     </script> -->
     
 </Layout>
+
 
 <!-- SOLUCIÓN A LA ACTIVIDAD ANTERIOR, MÓDULO 3. GUARDO EL CÓDIGO COMO REFERENCIA -->
 <!-- 

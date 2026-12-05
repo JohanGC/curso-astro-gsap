@@ -1,6 +1,7 @@
 import '@/scripts/smooth-scroll';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { iniciarNav } from '@/scripts/navigation';
+import { iniciarMetricas } from '@/scripts/metricas';
 
 type Limpieza = () => void;
 type Inicio = () => void | Limpieza | Promise<void | Limpieza>;
@@ -8,7 +9,8 @@ type Inicio = () => void | Limpieza | Promise<void | Limpieza>;
 /* Registra aquí la función de inicio de cada ejercicio (una por línea) */
 const inicios: Inicio[] = [
     /* Se agregan más adelante a partir el punto 4.7.10 */
-    iniciarNav,
+    iniciarNav, /* EJercicio 4.7.10 */
+    iniciarMetricas, /* Regístrala en la lista */
 ];
 
 
